@@ -52,11 +52,12 @@ it('colours the progress bar up to the current status', function () {
     order('processed', '2026-11-26 10:00', 'Obra', ['Varão']);
 
     $html = Livewire::test(Index::class)->html();
+    preg_match('#<ol aria-label="Estado do pedido: Processado".*?</ol>#s', $html, $match);
 
     // Three segments in the "Processado" colour, the last one empty.
-    expect(substr_count($html, 'background: #F4C9A2'))->toBe(3)
-        ->and(substr_count($html, 'background: #2A2F38'))->toBe(1)
-        ->and($html)->toContain('Estado do pedido: Processado');
+    expect($match)->not->toBeEmpty()
+        ->and(substr_count($match[0], 'background: #F4C9A2'))->toBe(3)
+        ->and(substr_count($match[0], 'background: #2A2F38'))->toBe(1);
 });
 
 it('searches by material, site or reference', function (string $term, array $visible, array $hidden) {

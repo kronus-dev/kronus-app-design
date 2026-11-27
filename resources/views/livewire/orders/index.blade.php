@@ -16,7 +16,47 @@
                     class="min-w-0 flex-1 border-0 bg-transparent text-base text-k-text placeholder:text-k-text-3 focus:outline-none"
                 />
             </label>
+
+            <flux:button
+                type="button"
+                wire:click="openFilters"
+                aria-label="{{ $activeFilterCount ? 'Filtrar, '.$activeFilterCount.' '.($activeFilterCount === 1 ? 'filtro ativo' : 'filtros ativos') : 'Filtrar' }}"
+                @class([
+                    'k-icon-btn !relative !size-14 !rounded-[14px] !overflow-visible',
+                    '!border-k-mint !bg-k-mint-soft !text-k-mint' => $activeFilterCount,
+                    '!bg-k-surface' => ! $activeFilterCount,
+                ])
+            >
+                <x-k.icon name="filter" :stroke="2" />
+                @if ($activeFilterCount)
+                    <span class="absolute -top-1.5 -right-1.5 flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-k-mint px-1 text-xs font-bold text-k-bg">{{ $activeFilterCount }}</span>
+                @endif
+            </flux:button>
         </div>
+
+        @if ($activeFilterCount)
+            <div class="no-scrollbar flex gap-2.5 overflow-x-auto px-6 pt-3.5">
+                @foreach ($statuses as $value)
+                    @php $chip = \App\Enums\MaterialRequestStatus::from($value); @endphp
+                    <button
+                        type="button"
+                        wire:click="removeStatus('{{ $value }}')"
+                        wire:key="chip-{{ $value }}"
+                        aria-label="Remover filtro {{ $chip->label() }}"
+                        class="flex h-11 flex-none items-center gap-2 rounded-full px-3.5 text-sm font-semibold whitespace-nowrap"
+                        style="background: {{ $chip->badgeBackground() }}; color: {{ $chip->badgeForeground() }}"
+                    >{{ $chip->label() }}<x-k.icon name="x" :size="14" :stroke="2.4" /></button>
+                @endforeach
+                @if ($period !== 'tudo')
+                    <button
+                        type="button"
+                        wire:click="clearPeriod"
+                        aria-label="Remover filtro {{ \App\Livewire\Orders\Index::PERIODS[$period] }}"
+                        class="flex h-11 flex-none items-center gap-2 rounded-full bg-k-track px-3.5 text-sm font-semibold whitespace-nowrap text-k-text"
+                    >{{ \App\Livewire\Orders\Index::PERIODS[$period] }}<x-k.icon name="x" :size="14" :stroke="2.4" /></button>
+                @endif
+            </div>
+        @endif
 
         <div class="flex items-center justify-between gap-3 px-6 pt-3">
             <span class="text-sm text-k-text-3"><strong class="text-k-text">{{ $total }}</strong> {{ $total === 1 ? 'pedido' : 'pedidos' }}</span>
@@ -53,5 +93,62 @@
             <x-k.icon name="plus" :size="30" :stroke="2.4" />
         </a>
         <x-k.bottom-nav active="pedidos" />
+
+        <flux:modal name="filters" variant="flyout" position="bottom" class="k-sheet" :closable="false">
+            <div class="flex max-h-[inherit] flex-col">
+                <div class="flex justify-center pt-3 pb-1" aria-hidden="true">
+                    <span class="h-[5px] w-11 rounded-[3px] bg-[#3A404A]"></span>
+                </div>
+                <div class="flex items-center justify-between px-6 pt-2 pb-1">
+                    <h2 class="text-xl font-semibold">Filtrar</h2>
+                    <flux:modal.close>
+                        <flux:button type="button" aria-label="Fechar" class="k-icon-btn !rounded-full !border-0 !bg-[#1F232A]">
+                            <x-k.icon name="x" :stroke="2" />
+                        </flux:button>
+                    </flux:modal.close>
+                </div>
+
+                <div class="no-scrollbar flex min-h-0 flex-col gap-[18px] overflow-y-auto px-6 pt-2 pb-5">
+                    <fieldset>
+                        <legend class="mb-1 text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Estado</legend>
+                        @foreach ($workflow as $status)
+                            <label wire:key="sheet-status-{{ $status->value }}" class="flex h-14 cursor-pointer items-center gap-3.5 border-b border-k-border px-1 text-base">
+                                <input type="checkbox" wire:model.live="sheetStatuses" value="{{ $status->value }}" class="peer sr-only" />
+                                <span aria-hidden="true" class="flex size-[26px] flex-none items-center justify-center rounded-lg border-2 border-[#3A404A] text-transparent peer-checked:border-k-mint peer-checked:bg-k-mint peer-checked:text-k-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-k-mint">
+                                    <x-k.icon name="check" :size="16" :stroke="3" />
+                                </span>
+                                <span aria-hidden="true" class="size-2.5 flex-none rounded-full" style="background: {{ $status->badgeForeground() }}"></span>
+                                <span class="flex-1">{{ $status->label() }}</span>
+                                <span class="text-sm text-k-text-3">{{ $statusCounts[$status->value] ?? 0 }}</span>
+                            </label>
+                        @endforeach
+                    </fieldset>
+
+                    <div class="flex flex-col gap-2.5">
+                        <span class="text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Período</span>
+                        <div class="flex flex-wrap gap-2.5">
+                            @foreach (\App\Livewire\Orders\Index::PERIODS as $key => $label)
+                                <button
+                                    type="button"
+                                    wire:click="setSheetPeriod('{{ $key }}')"
+                                    wire:key="period-{{ $key }}"
+                                    aria-pressed="{{ $sheetPeriod === $key ? 'true' : 'false' }}"
+                                    @class([
+                                        'flex h-12 flex-none items-center rounded-full px-[18px] text-sm',
+                                        'bg-k-text font-semibold text-k-bg' => $sheetPeriod === $key,
+                                        'border border-k-border-strong font-medium text-k-text-2 hover:border-k-text-4' => $sheetPeriod !== $key,
+                                    ])
+                                >{{ $label }}</button>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-[1fr_2fr] gap-3 border-t border-k-border px-6 pt-4 pb-[max(28px,env(safe-area-inset-bottom))]">
+                    <flux:button type="button" wire:click="clearSheet" class="k-btn k-btn-outline k-btn-sm">Limpar</flux:button>
+                    <flux:button type="button" wire:click="applyFilters" class="k-btn k-btn-primary k-btn-sm">Ver {{ \App\Support\Format::orders($sheetTotal) }}</flux:button>
+                </div>
+            </div>
+        </flux:modal>
     </x-slot:overlay>
 </x-layouts.mobile>

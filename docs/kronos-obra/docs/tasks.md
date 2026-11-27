@@ -13,7 +13,7 @@ Tick each box as it's done. One commit per task.
 - [x] 8. Adicionar material (create + edit), photo upload via camera/gallery, validation messages in pt-PT.
 - [x] 9. Novo pedido passo 2 (Materiais): cards, remove with confirm, pinned add/send area, send → status log + toast.
 - [x] 10. Pedidos list: date groups, unified order cards with progress bar, search, FAB.
-- [ ] 11. Filtros bottom sheet (Estado multi, Período) + removable active chips, persisted in the query string.
+- [x] 11. Filtros bottom sheet (Estado multi, Período) + removable active chips, persisted in the query string.
 - [ ] 12. Ordenar dropdown (recentes, antigos, por estado, por obra) with matching grouping.
 - [ ] 13. Order detail (materials, photos, notes, status log timeline).
 - [ ] 14. Dev-only action to advance an order's status (for testing the log).
