@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Home;
+use App\Livewire\NewRequest;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -12,7 +13,8 @@ Route::get('/', Home::class)->name('home');
 
 // Built in later tasks (docs/kronos-obra/docs/tasks.md); placeholders until then.
 Route::view('pedidos', 'under-construction')->name('orders.index');
-Route::view('pedidos/novo', 'under-construction')->name('requests.create');
+Route::get('pedidos/novo', NewRequest\SiteStep::class)->name('requests.create');
+Route::view('pedidos/novo/materiais', 'under-construction')->name('requests.materials');
 Route::get('pedidos/{materialRequest}', fn () => view('under-construction'))->name('orders.show');
 
 Route::view('assiduidade', 'attendance')->name('attendance');

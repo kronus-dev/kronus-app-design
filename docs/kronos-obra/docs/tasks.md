@@ -9,7 +9,7 @@ Tick each box as it's done. One commit per task.
 - [x] 4. Migrations, models, enums (`MaterialRequestStatus`, `MaterialUnit`), factories and demo seeders (`docs/data-model.md`).
 - [x] 5. Bottom bar component (icons-only, active expands) + avatar/profile placeholder + Assiduidade placeholder.
 - [x] 6. Início screen.
-- [ ] 7. Novo pedido passo 1 (Obra) with draft persistence.
+- [x] 7. Novo pedido passo 1 (Obra) with draft persistence.
 - [ ] 8. Adicionar material (create + edit), photo upload via camera/gallery, validation messages in pt-PT.
 - [ ] 9. Novo pedido passo 2 (Materiais): cards, remove with confirm, pinned add/send area, send → status log + toast.
 - [ ] 10. Pedidos list: date groups, unified order cards with progress bar, search, FAB.
