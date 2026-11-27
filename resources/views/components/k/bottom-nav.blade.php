@@ -1,6 +1,8 @@
 {{--
-    Floating bottom bar: white pill, icon-only tabs; the active tab expands to
-    icon + label on a graphite pill. Includes the fade behind it.
+    Floating bottom bar: white pill, icon-only tabs; the active tab shows
+    icon + label on a graphite pill. The active tab is only a bit wider (1.4
+    shares vs 1) so the other tabs stay easy to hit with gloves.
+    Includes the fade behind it.
 --}}
 @props(['active'])
 
@@ -24,17 +26,17 @@ $tabs = [
                 href="{{ route($tab['route']) }}"
                 wire:navigate
                 aria-current="page"
-                class="flex h-14 min-w-0 flex-1 items-center justify-center gap-2.5 rounded-full bg-k-nav-active text-[15px] font-bold text-white"
+                class="flex h-14 min-w-max flex-[1.4_1_0%] items-center justify-center gap-2 rounded-full bg-k-nav-active px-2.5 text-[14px] font-bold text-white"
             >
-                <x-k.icon :name="$tab['icon']" />
-                {{ $tab['label'] }}
+                <x-k.icon :name="$tab['icon']" :size="20" class="flex-none" />
+                <span class="truncate">{{ $tab['label'] }}</span>
             </a>
         @else
             <a
                 href="{{ route($tab['route']) }}"
                 wire:navigate
                 aria-label="{{ $tab['label'] }}"
-                class="flex h-14 w-[72px] flex-none items-center justify-center rounded-full text-k-nav-icon hover:bg-black/5"
+                class="flex h-14 min-w-[72px] flex-[1_1_0%] items-center justify-center rounded-full text-k-nav-icon hover:bg-black/5"
             >
                 <x-k.icon :name="$tab['icon']" :size="24" />
             </a>
