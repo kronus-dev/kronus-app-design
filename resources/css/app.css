@@ -64,3 +64,274 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* ==========================================================================
+   Kronos Escuro — mobile theme (docs/kronos-obra/docs/design-tokens.md)
+   ========================================================================== */
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-k-bg: #0E1014;
+    --color-k-backdrop: #05060A;
+    --color-k-surface: #16191F;
+    --color-k-surface-2: #1B1F26;
+    --color-k-surface-sunk: #13161B;
+    --color-k-raised: #262B34;
+    --color-k-border: #23272F;
+    --color-k-border-bar: #1F232A;
+    --color-k-border-input: #2E333C;
+    --color-k-border-strong: #2A2F38;
+    --color-k-track: #2A2F38;
+    --color-k-text: #E8EAED;
+    --color-k-text-2: #B8BEC7;
+    --color-k-text-3: #9AA1AC;
+    --color-k-text-4: #7E8590;
+    --color-k-mint: #CDEBD9;
+    --color-k-mint-soft: #1B2A22;
+    --color-k-sand: #F4D9B8;
+    --color-k-nav-active: #2E333B;
+    --color-k-nav-icon: #1F2328;
+    --color-k-danger-soft: #F4C9A2;
+}
+
+/* Kronos is dark only. */
+html {
+    color-scheme: dark;
+    background: var(--color-k-backdrop);
+}
+
+/* No visible scrollbars anywhere (rule 6). Content still scrolls. */
+.no-scrollbar,
+html,
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/* Pinned bars */
+.k-bar-top {
+    background: var(--color-k-bg);
+    border-bottom: 1px solid var(--color-k-border-bar);
+    box-shadow: 0 10px 18px -8px rgba(0, 0, 0, .6);
+}
+.k-bar-bottom {
+    background: var(--color-k-bg);
+    border-top: 1px solid var(--color-k-border-bar);
+    box-shadow: 0 -10px 18px -8px rgba(0, 0, 0, .6);
+}
+.k-bottom-fade {
+    background: linear-gradient(to bottom, rgba(14, 16, 20, 0) 0%, rgba(14, 16, 20, .85) 45%, #0E1014 75%);
+}
+
+/* --------------------------------------------------------------------------
+   Flux controls themed with Kronos tokens. These rules are unlayered on
+   purpose so they win over Flux's (layered) utility classes.
+   -------------------------------------------------------------------------- */
+
+.k-app [data-flux-field] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.k-app [data-flux-label] {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-k-text-2);
+    margin: 0 !important;
+}
+.k-app [data-flux-label] .k-optional {
+    color: var(--color-k-text-4);
+    font-weight: 400;
+}
+
+.k-app [data-flux-description] {
+    font-size: 12px;
+    color: var(--color-k-text-3);
+    margin: 0;
+}
+
+.k-app [data-flux-error] {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-k-danger-soft);
+    margin: 0;
+}
+.k-app [data-flux-error] svg {
+    display: none;
+}
+
+.k-app input[data-flux-control]:not([type=checkbox]):not([type=radio]):not([type=file]),
+.k-app select[data-flux-control],
+.k-app textarea[data-flux-control] {
+    height: 56px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1px solid var(--color-k-border-input);
+    background-color: var(--color-k-surface);
+    color: var(--color-k-text);
+    font-size: 16px; /* 16px avoids iOS zoom on focus */
+    line-height: 1.4;
+    box-shadow: none;
+}
+.k-app textarea[data-flux-control] {
+    height: auto;
+    min-height: 56px;
+    padding: 16px 18px;
+    resize: none;
+}
+.k-app [data-flux-control]::placeholder {
+    color: var(--color-k-text-3);
+}
+.k-app [data-flux-control][data-invalid],
+.k-app [data-flux-control][aria-invalid=true] {
+    border-color: var(--color-k-danger-soft);
+}
+.k-app input[data-flux-control]:focus,
+.k-app select[data-flux-control]:focus,
+.k-app textarea[data-flux-control]:focus {
+    outline: 2px solid var(--color-k-mint);
+    outline-offset: 1px;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+/* Select: custom 20px chevron, 18px from the right edge. */
+.k-app select[data-flux-control] {
+    appearance: none;
+    padding-right: 52px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA1AC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 20px 20px;
+}
+.k-app select[data-flux-control] option {
+    background: var(--color-k-surface);
+    color: var(--color-k-text);
+}
+
+/* Buttons (flux:button + one of the k-btn-* classes). */
+.k-app .k-btn {
+    height: 64px;
+    width: 100%;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    gap: 12px;
+    box-shadow: none;
+    border: 0;
+}
+.k-app .k-btn-primary {
+    background: #FFFFFF;
+    color: var(--color-k-bg);
+}
+.k-app .k-btn-primary:hover {
+    background: #F1F2F4;
+}
+.k-app .k-btn-primary:disabled,
+.k-app .k-btn-primary[disabled] {
+    background: #3A3F48;
+    color: #8A919C;
+    opacity: 1;
+    cursor: not-allowed;
+}
+.k-app .k-btn-outline {
+    background: transparent;
+    color: var(--color-k-text);
+    border: 1px solid var(--color-k-border-input);
+    font-size: 15px;
+}
+.k-app .k-btn-outline:hover {
+    background: var(--color-k-surface);
+}
+.k-app .k-btn-dashed {
+    background: var(--color-k-surface);
+    color: #FFFFFF;
+    border: 2px dashed #5A6470;
+    font-size: 17px;
+}
+.k-app .k-btn-dashed:hover {
+    border-color: #7A8592;
+}
+.k-app .k-btn-sm {
+    height: 60px;
+}
+.k-app .k-icon-btn {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 12px;
+    border: 1px solid var(--color-k-border-input);
+    background: var(--color-k-surface-2);
+    color: var(--color-k-text);
+    box-shadow: none;
+}
+.k-app .k-icon-btn:hover {
+    background: var(--color-k-raised);
+}
+
+/* Bottom sheet (flux:modal variant="flyout" position="bottom"). */
+.k-app [data-flux-modal] > dialog.k-sheet {
+    background: var(--color-k-surface);
+    border: 0;
+    border-top: 1px solid var(--color-k-border-strong);
+    border-radius: 28px 28px 0 0;
+    padding: 0;
+    color: var(--color-k-text);
+    max-height: min(700px, 90dvh);
+    max-width: 480px;
+    min-width: 0;
+    width: 100%;
+    margin: auto auto 0;
+}
+.k-app [data-flux-modal] > dialog.k-sheet::backdrop {
+    background: rgba(5, 6, 8, .72);
+}
+
+/* Dropdown menu (Ordenar). */
+.k-app [data-flux-menu].k-menu {
+    background: var(--color-k-raised);
+    border: 1px solid #454C57;
+    border-radius: 18px;
+    padding: 6px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 4px 10px rgba(0, 0, 0, .45), 0 24px 56px rgba(0, 0, 0, .75);
+    width: calc(min(100vw, 480px) - 48px);
+    min-width: 0;
+}
+.k-app .k-menu [data-flux-menu-item] {
+    height: 60px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-k-text);
+}
+.k-app .k-menu [data-flux-menu-item]:not(:last-child) {
+    border-bottom: 1px solid #353B45;
+}
+.k-app .k-menu [data-flux-menu-item][data-active],
+.k-app .k-menu [data-flux-menu-item]:hover {
+    background: #303641;
+}
+.k-app .k-menu [data-flux-menu-item].k-selected {
+    background: #2F4237;
+    color: var(--color-k-mint);
+    font-weight: 600;
+}
+
+/* While the Ordenar menu is open the list underneath is dimmed. */
+.k-list-scrim {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease;
+}
+.k-app:has([data-k-sort] > button[aria-expanded=true]) .k-list-scrim {
+    opacity: 1;
+}
