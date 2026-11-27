@@ -16,5 +16,5 @@ Tick each box as it's done. One commit per task.
 - [x] 11. Filtros bottom sheet (Estado multi, Período) + removable active chips, persisted in the query string.
 - [x] 12. Ordenar dropdown (recentes, antigos, por estado, por obra) with matching grouping.
 - [x] 13. Order detail (materials, photos, notes, status log timeline).
-- [ ] 14. Dev-only action to advance an order's status (for testing the log).
+- [x] 14. Dev-only action to advance an order's status (for testing the log).
 - [ ] 15. Pest tests for all of the above; check every screen at 390 px and on desktop (no page side scroll).

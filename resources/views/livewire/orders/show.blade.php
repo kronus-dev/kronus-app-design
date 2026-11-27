@@ -92,5 +92,22 @@
                 @endforeach
             </ol>
         </section>
+
+        {{-- Dev only: status changes really come from the back office. --}}
+        @if ($devTools)
+            <section class="mt-3 flex flex-col gap-3 rounded-2xl border border-dashed border-k-border-input p-[18px]">
+                <div>
+                    <p class="text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Ferramentas de teste</p>
+                    <p class="mt-1 text-[13px] text-k-text-3">Só em desenvolvimento. Simula o escritório a mudar o estado.</p>
+                </div>
+                @if ($next = $request->status->next())
+                    <flux:button type="button" wire:click="advanceStatus" class="k-btn k-btn-outline k-btn-sm">
+                        Avançar para «{{ $next->label() }}»
+                    </flux:button>
+                @else
+                    <p class="text-sm text-k-text-2">O pedido já foi entregue.</p>
+                @endif
+            </section>
+        @endif
     </div>
 </x-layouts.mobile>

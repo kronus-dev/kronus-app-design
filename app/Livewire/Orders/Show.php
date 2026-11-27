@@ -13,6 +13,9 @@ use Livewire\Component;
 #[Layout('components.layouts.kronos')]
 class Show extends Component
 {
+    /** Name written to the status log by the dev-only advance action. */
+    public const DEV_CHANGED_BY = 'Escritório (teste)';
+
     #[Locked]
     public int $requestId;
 
@@ -24,6 +27,21 @@ class Show extends Component
         $this->requestId = $materialRequest->id;
     }
 
+    /**
+     * Dev-only: move the order to its next status, as the back office will.
+     * Shown when config('kronos.dev_tools') is on (local environment by default).
+     */
+    public function advanceStatus(): void
+    {
+        abort_unless(config('kronos.dev_tools'), 403);
+
+        $request = MaterialRequest::submitted()->findOrFail($this->requestId);
+
+        if ($request->status->next() !== null) {
+            $request->advanceStatus(self::DEV_CHANGED_BY);
+        }
+    }
+
     public function render()
     {
         $request = MaterialRequest::submitted()
@@ -32,6 +50,7 @@ class Show extends Component
 
         return view('livewire.orders.show', [
             'request' => $request,
+            'devTools' => (bool) config('kronos.dev_tools'),
         ])->title($request->reference);
     }
 }
