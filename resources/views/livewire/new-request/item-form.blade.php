@@ -12,13 +12,6 @@
     </x-slot:header>
 
     <form id="item-form" wire:submit="save" class="flex flex-col gap-6" novalidate>
-        <flux:field>
-            <flux:label for="description">Tipo de material</flux:label>
-            <flux:textarea id="description" wire:model="description" rows="3" placeholder="Ex.: cimento Portland CEM II 32,5 em sacos de 25 kg" />
-            <flux:error name="description" />
-            <flux:description>Inclua marca, medida ou referência, se souber.</flux:description>
-        </flux:field>
-
         <div class="grid grid-cols-2 gap-3">
             <flux:field>
                 <flux:label for="quantity">Quantidade</flux:label>
@@ -36,6 +29,13 @@
                 <flux:error name="unit" />
             </flux:field>
         </div>
+
+        <flux:field>
+            <flux:label for="description">Tipo de material</flux:label>
+            <flux:textarea id="description" wire:model="description" rows="3" placeholder="Ex.: cimento Portland CEM II 32,5 em sacos de 25 kg" />
+            <flux:error name="description" />
+            <flux:description>Inclua marca, medida ou referência, se souber.</flux:description>
+        </flux:field>
 
         <div class="flex flex-col gap-1.5">
             <span class="text-[13px] font-medium text-k-text-2">Fotografia <span class="font-normal text-k-text-4">(opcional)</span></span>

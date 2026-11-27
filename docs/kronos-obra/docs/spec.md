@@ -44,8 +44,8 @@ User: foreman ("encarregado"), simulated as **Ronnie**. All copy below is final 
 ## 4. Adicionar material
 
 - Pinned top: close (X), "Adicionar material", subtitle "Material N · {obra}".
-- **Tipo de material** — free text (textarea), required. Helper: "Inclua marca, medida ou referência, se souber."
 - **Quantidade** (decimal, numeric keypad, > 0, required) + **Unidade** (select: kg, m, un., m², m³, L, sacos; required).
+- **Tipo de material** — free text (textarea), required. Helper: "Inclua marca, medida ou referência, se souber."
 - **Fotografia (opcional)** — two 104 px buttons: **Tirar foto** (`accept="image/*" capture="environment"`) and **Galeria** (`accept="image/*"`). Show a thumbnail with remove once added. One photo per material (can be extended later).
 - **Nota sobre este material** (optional).
 - Pinned bottom: **Cancelar** (outline) + **Adicionar ao pedido** (white, wider). When editing, the label becomes **Guardar alterações**.

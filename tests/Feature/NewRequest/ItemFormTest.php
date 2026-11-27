@@ -32,7 +32,7 @@ it('shows the add form with the next material number and site', function () {
         ->assertOk()
         ->assertSee('Adicionar material')
         ->assertSee('Material 3 · Moradia Restelo')
-        ->assertSee('Tipo de material')
+        ->assertSeeInOrder(['Quantidade', 'Unidade', 'Tipo de material', 'Fotografia'])
         ->assertSee('Inclua marca, medida ou referência, se souber.')
         ->assertSee('Tirar foto')
         ->assertSee('capture="environment"', false)
