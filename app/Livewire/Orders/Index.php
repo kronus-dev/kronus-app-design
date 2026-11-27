@@ -27,8 +27,18 @@ class Index extends Component
         'tudo' => 'Tudo',
     ];
 
+    public const SORTS = [
+        'recentes' => 'Mais recentes',
+        'antigos' => 'Mais antigos',
+        'estado' => 'Por estado',
+        'obra' => 'Por obra',
+    ];
+
     #[Url(as: 'q', except: '')]
     public string $search = '';
+
+    #[Url(as: 'ordem', except: 'recentes')]
+    public string $sort = 'recentes';
 
     /** Applied status filter (values of MaterialRequestStatus). */
     #[Url(as: 'estado', except: [])]
@@ -53,6 +63,14 @@ class Index extends Component
     {
         $this->statuses = self::validStatuses($this->statuses);
         $this->period = array_key_exists($this->period, self::PERIODS) ? $this->period : 'tudo';
+        $this->sort = array_key_exists($this->sort, self::SORTS) ? $this->sort : 'recentes';
+    }
+
+    public function setSort(string $sort): void
+    {
+        if (array_key_exists($sort, self::SORTS)) {
+            $this->sort = $sort;
+        }
     }
 
     private static function validStatuses(array $values): array
@@ -125,8 +143,21 @@ class Index extends Component
     }
 
     /**
+     * Groups for the chosen sort: by date (recentes / antigos), by status in
+     * workflow order, or by site A–Z. Orders come in newest first.
+     *
      * @return Collection<string, Collection<int, MaterialRequest>>
      */
+    private function group(Collection $orders): Collection
+    {
+        return match ($this->sort) {
+            'antigos' => $this->groupByDate($orders->reverse()->values()),
+            'estado' => $this->groupByStatus($orders),
+            'obra' => $this->groupBySite($orders),
+            default => $this->groupByDate($orders),
+        };
+    }
+
     private function groupByDate(Collection $orders): Collection
     {
         $thisWeek = now()->startOfWeek(CarbonInterface::MONDAY);
@@ -137,6 +168,30 @@ class Index extends Component
             $order->requested_at->gte($lastWeek) => 'Semana passada',
             default => 'Mais antigos',
         });
+    }
+
+    private function groupByStatus(Collection $orders): Collection
+    {
+        $groups = collect();
+
+        foreach (MaterialRequestStatus::workflow() as $status) {
+            $matching = $orders->filter(fn (MaterialRequest $order) => $order->status === $status)->values();
+
+            if ($matching->isNotEmpty()) {
+                $groups->put($status->label(), $matching);
+            }
+        }
+
+        return $groups;
+    }
+
+    private function groupBySite(Collection $orders): Collection
+    {
+        $collator = new \Collator('pt_PT');
+
+        return $orders
+            ->groupBy(fn (MaterialRequest $order) => $order->site_name !== '' ? $order->site_name : 'Sem obra')
+            ->sortKeysUsing(fn (string $a, string $b) => $collator->compare($a, $b));
     }
 
     public function render()
@@ -155,7 +210,7 @@ class Index extends Component
 
         return view('livewire.orders.index', [
             'total' => $orders->count(),
-            'groups' => $this->groupByDate($orders),
+            'groups' => $this->group($orders),
             'activeFilterCount' => count($this->statuses) + ($this->period !== 'tudo' ? 1 : 0),
             'workflow' => MaterialRequestStatus::workflow(),
             'statusCounts' => $statusCounts,

@@ -363,3 +363,36 @@ body::-webkit-scrollbar {
     height: 24px;
     flex: none;
 }
+
+/* Ordenar button: 48 px, mint outline while its menu is open. */
+.k-app .k-sort-btn {
+    height: 48px;
+    padding: 0 14px;
+    gap: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--color-k-border-input);
+    background: var(--color-k-surface);
+    color: var(--color-k-text);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+}
+.k-app .k-sort-btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+.k-app [data-k-sort] > button[aria-expanded=true].k-sort-btn {
+    border-color: var(--color-k-mint);
+    background: var(--color-k-mint-soft);
+    color: var(--color-k-mint);
+    font-weight: 600;
+}
+.k-app [data-k-sort] > button[aria-expanded=true] .k-sort-chevron {
+    transform: rotate(180deg);
+    color: var(--color-k-mint);
+}
+/* ...and the pinned top bar stays bright above the dimmed list. */
+.k-app:has([data-k-sort] > button[aria-expanded=true]) .k-bar-top {
+    z-index: 46;
+}

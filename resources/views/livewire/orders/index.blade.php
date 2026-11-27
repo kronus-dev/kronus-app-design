@@ -60,6 +60,30 @@
 
         <div class="flex items-center justify-between gap-3 px-6 pt-3">
             <span class="text-sm text-k-text-3"><strong class="text-k-text">{{ $total }}</strong> {{ $total === 1 ? 'pedido' : 'pedidos' }}</span>
+
+            <flux:dropdown position="bottom" align="end" offset="8" data-k-sort>
+                <flux:button type="button" aria-label="Ordenar por: {{ \App\Livewire\Orders\Index::SORTS[$sort] }}" class="k-sort-btn">
+                    <x-k.icon name="sort" :size="18" :stroke="2" class="text-k-mint" />
+                    {{ \App\Livewire\Orders\Index::SORTS[$sort] }}
+                    <x-k.icon name="chevron-down" :size="18" :stroke="2" class="k-sort-chevron text-k-text-3" />
+                </flux:button>
+
+                <flux:menu class="k-menu" aria-label="Ordenar por">
+                    @foreach (\App\Livewire\Orders\Index::SORTS as $key => $label)
+                        <flux:menu.item
+                            wire:click="setSort('{{ $key }}')"
+                            wire:key="sort-{{ $key }}"
+                            @class(['k-selected' => $sort === $key])
+                            aria-current="{{ $sort === $key ? 'true' : 'false' }}"
+                        >
+                            <span class="flex-1">{{ $label }}</span>
+                            @if ($sort === $key)
+                                <x-k.icon name="check" :size="20" :stroke="2.6" />
+                            @endif
+                        </flux:menu.item>
+                    @endforeach
+                </flux:menu>
+            </flux:dropdown>
         </div>
     </x-slot:header>
 
@@ -84,6 +108,9 @@
     @endif
 
     <x-slot:overlay>
+        {{-- Dims the list (not the pinned top bar) while the Ordenar menu is open. --}}
+        <div aria-hidden="true" class="k-list-scrim absolute inset-0 z-[45] bg-[rgba(5,6,8,.55)]"></div>
+
         <a
             href="{{ route('requests.create') }}"
             wire:navigate
