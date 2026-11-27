@@ -1,11 +1,26 @@
 <?php
 
+use App\Livewire\Home;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+/*
+| Kronos Obra (no login yet: the user is simulated by App\Support\CurrentUser).
+*/
+
+Route::get('/', Home::class)->name('home');
+
+// Built in later tasks (docs/kronos-obra/docs/tasks.md); placeholders until then.
+Route::view('pedidos', 'under-construction')->name('orders.index');
+Route::view('pedidos/novo', 'under-construction')->name('requests.create');
+Route::get('pedidos/{materialRequest}', fn () => view('under-construction'))->name('orders.show');
+
+Route::view('assiduidade', 'attendance')->name('attendance');
+Route::view('perfil', 'profile')->name('profile');
+
+/*
+| Starter kit account screens: kept in the codebase, not linked from the app.
+*/
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])

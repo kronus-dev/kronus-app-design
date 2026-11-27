@@ -7,8 +7,8 @@ Tick each box as it's done. One commit per task.
 - [x] 2. Theme: add the Kronos Escuro tokens to Tailwind/Flux (`docs/design-tokens.md`), Inter font, no-scrollbar utility, mobile layout component (`x-layouts.mobile`) with pinned header/footer slots and safe-area padding.
 - [x] 3. `CurrentUser` service returning the simulated foreman "Ronnie" (config-driven); share to views.
 - [x] 4. Migrations, models, enums (`MaterialRequestStatus`, `MaterialUnit`), factories and demo seeders (`docs/data-model.md`).
-- [ ] 5. Bottom bar component (icons-only, active expands) + avatar/profile placeholder + Assiduidade placeholder.
-- [ ] 6. Início screen.
+- [x] 5. Bottom bar component (icons-only, active expands) + avatar/profile placeholder + Assiduidade placeholder.
+- [x] 6. Início screen.
 - [ ] 7. Novo pedido passo 1 (Obra) with draft persistence.
 - [ ] 8. Adicionar material (create + edit), photo upload via camera/gallery, validation messages in pt-PT.
 - [ ] 9. Novo pedido passo 2 (Materiais): cards, remove with confirm, pinned add/send area, send → status log + toast.
