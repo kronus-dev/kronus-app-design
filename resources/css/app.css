@@ -88,7 +88,7 @@ select:focus[data-flux-control] {
     --color-k-text-3: #9AA1AC;
     --color-k-text-4: #7E8590;
     --color-k-mint: #CDEBD9;
-    --color-k-mint-soft: #1B2A22;
+    --color-k-mint-soft: #26392F;
     --color-k-sand: #F4D9B8;
     --color-k-nav-active: #2E333B;
     --color-k-nav-icon: #1F2328;
@@ -323,7 +323,7 @@ body::-webkit-scrollbar {
     background: #303641;
 }
 .k-app .k-menu [data-flux-menu-item].k-selected {
-    background: #2F4237;
+    background: #3B5446;
     color: var(--color-k-mint);
     font-weight: 600;
 }
