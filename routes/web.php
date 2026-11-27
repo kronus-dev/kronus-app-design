@@ -15,6 +15,8 @@ Route::get('/', Home::class)->name('home');
 Route::view('pedidos', 'under-construction')->name('orders.index');
 Route::get('pedidos/novo', NewRequest\SiteStep::class)->name('requests.create');
 Route::view('pedidos/novo/materiais', 'under-construction')->name('requests.materials');
+Route::get('pedidos/novo/materiais/adicionar', NewRequest\ItemForm::class)->name('requests.items.create');
+Route::get('pedidos/novo/materiais/{item}/editar', NewRequest\ItemForm::class)->name('requests.items.edit');
 Route::get('pedidos/{materialRequest}', fn () => view('under-construction'))->name('orders.show');
 
 Route::view('assiduidade', 'attendance')->name('attendance');

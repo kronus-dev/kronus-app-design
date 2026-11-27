@@ -10,7 +10,7 @@ Tick each box as it's done. One commit per task.
 - [x] 5. Bottom bar component (icons-only, active expands) + avatar/profile placeholder + Assiduidade placeholder.
 - [x] 6. Início screen.
 - [x] 7. Novo pedido passo 1 (Obra) with draft persistence.
-- [ ] 8. Adicionar material (create + edit), photo upload via camera/gallery, validation messages in pt-PT.
+- [x] 8. Adicionar material (create + edit), photo upload via camera/gallery, validation messages in pt-PT.
 - [ ] 9. Novo pedido passo 2 (Materiais): cards, remove with confirm, pinned add/send area, send → status log + toast.
 - [ ] 10. Pedidos list: date groups, unified order cards with progress bar, search, FAB.
 - [ ] 11. Filtros bottom sheet (Estado multi, Período) + removable active chips, persisted in the query string.
