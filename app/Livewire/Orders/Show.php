@@ -39,6 +39,7 @@ class Show extends Component
 
         if ($request->status->next() !== null) {
             $request->advanceStatus(self::DEV_CHANGED_BY);
+            $this->dispatch('toast', message: 'Estado alterado para «'.$request->status->label().'»');
         }
     }
 

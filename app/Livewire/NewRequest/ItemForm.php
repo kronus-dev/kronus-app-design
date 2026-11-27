@@ -102,6 +102,7 @@ class ItemForm extends Component
         $this->photo = null;
         $this->removeExistingPhoto = $this->existingPhotoPath !== null;
         $this->resetValidation('photo');
+        $this->dispatch('toast', message: 'Foto removida');
     }
 
     public function save(RequestDraft $drafts, PhotoStorage $photos)
@@ -142,6 +143,8 @@ class ItemForm extends Component
         ]);
         $draft->items()->save($item);
         $draft->touch();
+
+        session()->flash('toast', $this->itemId ? 'Alterações guardadas' : 'Material adicionado');
 
         return $this->redirectRoute('requests.materials', navigate: true);
     }

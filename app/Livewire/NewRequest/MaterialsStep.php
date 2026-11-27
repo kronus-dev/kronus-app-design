@@ -80,6 +80,7 @@ class MaterialsStep extends Component
                 $draft->touch();
             });
             $photos->delete($item->photo_path);
+            $this->dispatch('toast', message: 'Material removido');
         }
 
         $this->removingId = null;
