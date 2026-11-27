@@ -15,8 +15,8 @@ class Format
 
     private const MONTHS_SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
-    /** Thin no-break space, the pt-PT thousands separator. */
-    public const THOUSANDS = "\u{202F}";
+    /** No-break space, the pt-PT thousands separator. */
+    public const THOUSANDS = "\u{00A0}";
 
     /** 1200 → "1 200", 2.5 → "2,5". */
     public static function number(float|int|string $value): string

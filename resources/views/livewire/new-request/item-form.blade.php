@@ -28,8 +28,7 @@
 
             <flux:field>
                 <flux:label for="unit">Unidade</flux:label>
-                <flux:select id="unit" wire:model="unit">
-                    <flux:select.option value="" disabled>Escolher</flux:select.option>
+                <flux:select id="unit" wire:model="unit" placeholder="Escolher">
                     @foreach ($units as $option)
                         <flux:select.option value="{{ $option->value }}">{{ $option->label() }}</flux:select.option>
                     @endforeach

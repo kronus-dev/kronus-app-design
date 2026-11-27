@@ -149,6 +149,7 @@ body::-webkit-scrollbar {
 .k-app [data-flux-label] .k-optional {
     color: var(--color-k-text-4);
     font-weight: 400;
+    margin-inline-start: .3em;
 }
 
 .k-app [data-flux-description] {
@@ -267,6 +268,7 @@ body::-webkit-scrollbar {
     width: 48px;
     height: 48px;
     flex: none;
+    padding: 0;
     border-radius: 12px;
     border: 1px solid var(--color-k-border-input);
     background: var(--color-k-surface-2);
@@ -334,4 +336,30 @@ body::-webkit-scrollbar {
 }
 .k-app:has([data-k-sort] > button[aria-expanded=true]) .k-list-scrim {
     opacity: 1;
+}
+
+/* Confirmation dialog (flux:modal). */
+.k-app [data-flux-modal] > dialog.k-dialog {
+    background: var(--color-k-surface);
+    border: 1px solid var(--color-k-border-strong);
+    border-radius: 22px;
+    padding: 24px;
+    color: var(--color-k-text);
+    width: calc(min(100vw, 480px) - 48px);
+    max-width: 420px;
+}
+.k-app [data-flux-modal] > dialog.k-dialog::backdrop {
+    background: rgba(5, 6, 8, .72);
+}
+
+/* Flux shrinks icons inside buttons; keep the sizes from the references. */
+.k-app .k-icon-btn svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+.k-app .k-btn svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
 }
