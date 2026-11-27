@@ -68,7 +68,7 @@ User: foreman ("encarregado"), simulated as **Ronnie**. All copy below is final 
 
 ### Ordenar (dropdown)
 
-- Opens directly under the Ordenar button, **full width of the cards** (24 px from each edge), lighter surface `#262B34`, strong layered shadow, rest of the list dimmed; pinned top bar stays bright.
+- Opens directly under the Ordenar button, **full width of the cards** (24 px from each edge), lighter surface `#2C313B`, strong layered shadow, rest of the list dimmed; pinned top bar stays bright.
 - Options (60 px rows, check on the selected one): **Mais recentes** (default), **Mais antigos**, **Por estado**, **Por obra**. Selecting applies and closes.
 - "Por estado" groups by status; "Por obra" groups by site (A–Z) instead of by date.
 

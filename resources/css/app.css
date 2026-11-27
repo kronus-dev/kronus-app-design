@@ -72,15 +72,15 @@ select:focus[data-flux-control] {
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-    --color-k-bg: #0E1014;
+    --color-k-bg: #15181E;
     --color-k-backdrop: #05060A;
-    --color-k-surface: #16191F;
-    --color-k-surface-2: #1B1F26;
-    --color-k-surface-sunk: #13161B;
-    --color-k-raised: #262B34;
-    --color-k-border: #23272F;
-    --color-k-border-bar: #1F232A;
-    --color-k-border-input: #2E333C;
+    --color-k-surface: #1C2027;
+    --color-k-surface-2: #22262E;
+    --color-k-surface-sunk: #191C22;
+    --color-k-raised: #2C313B;
+    --color-k-border: #292D36;
+    --color-k-border-bar: #252931;
+    --color-k-border-input: #343944;
     --color-k-border-strong: #2A2F38;
     --color-k-track: #2A2F38;
     --color-k-text: #E8EAED;
@@ -126,7 +126,7 @@ body::-webkit-scrollbar {
     box-shadow: 0 -10px 18px -8px rgba(0, 0, 0, .6);
 }
 .k-bottom-fade {
-    background: linear-gradient(to bottom, rgba(14, 16, 20, 0) 0%, rgba(14, 16, 20, .85) 45%, #0E1014 75%);
+    background: linear-gradient(to bottom, rgba(21, 24, 30, 0) 0%, rgba(21, 24, 30, .85) 45%, #15181E 75%);
 }
 
 /* --------------------------------------------------------------------------

@@ -129,7 +129,7 @@
                 <div class="flex items-center justify-between px-6 pt-2 pb-1">
                     <h2 class="text-xl font-semibold">Filtrar</h2>
                     <flux:modal.close>
-                        <flux:button type="button" aria-label="Fechar" class="k-icon-btn !rounded-full !border-0 !bg-[#1F232A]">
+                        <flux:button type="button" aria-label="Fechar" class="k-icon-btn !rounded-full !border-0 !bg-k-surface-2">
                             <x-k.icon name="x" :stroke="2" />
                         </flux:button>
                     </flux:modal.close>

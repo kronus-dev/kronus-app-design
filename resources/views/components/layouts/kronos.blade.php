@@ -4,7 +4,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#0E1014" />
+        <meta name="theme-color" content="#15181E" />
         <title>{{ isset($title) ? $title.' · Kronos' : 'Kronos' }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
