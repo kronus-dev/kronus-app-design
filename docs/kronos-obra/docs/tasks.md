@@ -17,4 +17,4 @@ Tick each box as it's done. One commit per task.
 - [x] 12. Ordenar dropdown (recentes, antigos, por estado, por obra) with matching grouping.
 - [x] 13. Order detail (materials, photos, notes, status log timeline).
 - [x] 14. Dev-only action to advance an order's status (for testing the log).
-- [ ] 15. Pest tests for all of the above; check every screen at 390 px and on desktop (no page side scroll).
+- [x] 15. Pest tests for all of the above; check every screen at 390 px and on desktop (no page side scroll).
