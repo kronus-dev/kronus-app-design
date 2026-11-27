@@ -64,7 +64,13 @@
             <flux:dropdown position="bottom" align="end" offset="8" data-k-sort>
                 <flux:button type="button" aria-label="Ordenar por: {{ \App\Livewire\Orders\Index::SORTS[$sort] }}" class="k-sort-btn">
                     <x-k.icon name="sort" :size="18" :stroke="2" class="text-k-mint" />
-                    {{ \App\Livewire\Orders\Index::SORTS[$sort] }}
+                    {{-- Every label sits in the same grid cell (hidden ones set the width), so the button keeps one width whatever is selected. --}}
+                    <span class="grid text-left">
+                        @foreach (\App\Livewire\Orders\Index::SORTS as $label)
+                            <span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">{{ $label }}</span>
+                        @endforeach
+                        <span class="col-start-1 row-start-1">{{ \App\Livewire\Orders\Index::SORTS[$sort] }}</span>
+                    </span>
                     <x-k.icon name="chevron-down" :size="18" :stroke="2" class="k-sort-chevron text-k-text-3" />
                 </flux:button>
 
