@@ -19,6 +19,7 @@ Mobile-first web app for **Kronos** (construction company) foremen ("encarregado
 6. **No visible scrollbars.** Horizontal chip rows scroll but hide the bar. Pinned top bars and bottom action areas; content scrolls underneath.
 7. **No side scroll on the page itself.**
 8. Brand shown in the app is **"Kronos"**.
+9. **Buttons never change size because of their label.** When a label or state changes (selected option, active tab, open/closed, bold when selected), the button keeps its width: size it for the longest label (e.g. stack hidden copies in one grid cell) and keep border width and font weight the same across states.
 
 ## Where things are
 

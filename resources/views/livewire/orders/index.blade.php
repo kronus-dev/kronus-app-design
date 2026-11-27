@@ -160,6 +160,7 @@
                     <div class="flex flex-col gap-2.5">
                         <span class="text-[13px] font-semibold tracking-[0.06em] text-k-text-3 uppercase">Período</span>
                         <div class="flex flex-wrap gap-2.5">
+                            {{-- Same border width and weight in both states, so selecting never resizes a pill. --}}
                             @foreach (\App\Livewire\Orders\Index::PERIODS as $key => $label)
                                 <button
                                     type="button"
@@ -167,9 +168,9 @@
                                     wire:key="period-{{ $key }}"
                                     aria-pressed="{{ $sheetPeriod === $key ? 'true' : 'false' }}"
                                     @class([
-                                        'flex h-12 flex-none items-center rounded-full px-[18px] text-sm',
-                                        'bg-k-text font-semibold text-k-bg' => $sheetPeriod === $key,
-                                        'border border-k-border-strong font-medium text-k-text-2 hover:border-k-text-4' => $sheetPeriod !== $key,
+                                        'flex h-12 flex-none items-center rounded-full border px-[18px] text-sm font-semibold',
+                                        'border-k-text bg-k-text text-k-bg' => $sheetPeriod === $key,
+                                        'border-k-border-strong text-k-text-2 hover:border-k-text-4' => $sheetPeriod !== $key,
                                     ])
                                 >{{ $label }}</button>
                             @endforeach

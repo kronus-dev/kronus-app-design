@@ -1,7 +1,8 @@
 {{--
     Floating bottom bar: white pill, icon-only tabs; the active tab shows
     icon + label on a graphite pill. The active tab is only a bit wider (1.4
-    shares vs 1) so the other tabs stay easy to hit with gloves.
+    shares vs 1) so the other tabs stay easy to hit with gloves, and never
+    narrower than the longest label, so its size does not depend on the label.
     Includes the fade behind it.
 --}}
 @props(['active'])
@@ -12,6 +13,7 @@ $tabs = [
     'pedidos' => ['label' => 'Pedidos', 'icon' => 'list', 'route' => 'orders.index'],
     'assiduidade' => ['label' => 'Assiduidade', 'icon' => 'calendar-check', 'route' => 'attendance'],
 ];
+$longestLabel = collect($tabs)->pluck('label')->sortByDesc(fn ($label) => mb_strlen($label))->first();
 @endphp
 
 <div aria-hidden="true" class="k-bottom-fade pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[170px]"></div>
@@ -29,7 +31,11 @@ $tabs = [
                 class="flex h-14 min-w-max flex-[1.4_1_0%] items-center justify-center gap-2 rounded-full bg-k-nav-active px-2.5 text-[14px] font-bold text-white"
             >
                 <x-k.icon :name="$tab['icon']" :size="20" class="flex-none" />
-                <span class="truncate">{{ $tab['label'] }}</span>
+                {{-- Sized by the longest label (hidden copy) so the tab is the same width on every screen. --}}
+                <span class="grid">
+                    <span class="invisible col-start-1 row-start-1" aria-hidden="true">{{ $longestLabel }}</span>
+                    <span class="col-start-1 row-start-1 text-center">{{ $tab['label'] }}</span>
+                </span>
             </a>
         @else
             <a
