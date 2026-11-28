@@ -3,7 +3,7 @@
         <x-k.step-header :step="2" label="Materiais" :aside="$countLabel" :back="route('requests.create')" back-label="Voltar ao passo 1" />
     </x-slot:header>
 
-    <div class="flex flex-col gap-[18px]">
+    <div data-k-materials class="flex flex-col gap-[18px]">
         <a href="{{ route('requests.create') }}" wire:navigate class="flex items-center gap-3.5 rounded-[14px] border border-k-border bg-k-surface-sunk px-[18px] py-4 hover:border-k-border-input">
             <x-k.icon name="pin" class="flex-none text-k-text-3" :stroke="1.8" />
             <span class="min-w-0 flex-1">
@@ -14,7 +14,7 @@
         </a>
 
         @forelse ($draft->items as $item)
-            <article wire:key="item-{{ $item->id }}" class="flex items-start gap-3.5 rounded-2xl border border-k-border bg-k-surface p-[18px]">
+            <article wire:key="item-{{ $item->id }}" data-k-key="item-{{ $item->id }}" class="flex items-start gap-3.5 rounded-2xl border border-k-border bg-k-surface p-[18px]">
                 <span class="flex size-8 flex-none items-center justify-center rounded-full bg-k-mint text-sm font-bold text-k-bg">{{ $item->position }}</span>
                 <div class="min-w-0 flex-1">
                     <p class="text-[15px] leading-[1.35] font-semibold break-words">{{ $item->description }}</p>
@@ -61,7 +61,7 @@
         <flux:button :href="route('requests.items.create')" wire:navigate class="k-btn k-btn-dashed">
             <x-k.icon name="plus" :size="24" :stroke="2.4" />Adicionar material
         </flux:button>
-        <flux:button type="button" wire:click="send" class="k-btn k-btn-primary" :disabled="$count === 0">
+        <flux:button type="button" wire:click="send" data-k-send class="k-btn k-btn-primary" :disabled="$count === 0">
             Enviar pedido · {{ $countLabel }}
         </flux:button>
     </x-slot:footer>
@@ -70,11 +70,11 @@
         <flux:modal name="confirm-remove" class="k-dialog" :closable="false">
             <div class="flex flex-col gap-2">
                 <h2 class="text-xl font-semibold">Remover material?</h2>
-                @if ($removing)
-                    <p class="text-[15px] text-k-text-3">
+                <p data-k-remove-text class="text-[15px] text-k-text-3">
+                    @if ($removing)
                         «{{ \Illuminate\Support\Str::limit($removing->description, 80) }}» sai deste pedido.
-                    </p>
-                @endif
+                    @endif
+                </p>
             </div>
             <div class="mt-6 grid grid-cols-2 gap-3">
                 <flux:modal.close>

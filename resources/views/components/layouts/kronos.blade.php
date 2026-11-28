@@ -18,6 +18,7 @@
 
             <x-toast />
             <x-k.intro />
+            <!--static-greeting-slot-->
         </div>
 
         @fluxScripts

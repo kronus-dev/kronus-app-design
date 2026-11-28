@@ -14,6 +14,7 @@
 <a
     href="{{ route('orders.show', $request) }}"
     wire:navigate
+    data-status="{{ $request->status->value }}"
     {{ $attributes->class('block rounded-[22px] border border-k-border bg-k-surface px-5 py-[22px] text-k-text hover:border-k-border-input') }}
 >
     <div class="flex items-center justify-between gap-3">

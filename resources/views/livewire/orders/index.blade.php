@@ -59,7 +59,7 @@
         @endif
 
         <div class="flex items-center justify-between gap-3 px-6 pt-3">
-            <span class="text-sm text-k-text-3"><strong class="text-k-text">{{ $total }}</strong> {{ $total === 1 ? 'pedido' : 'pedidos' }}</span>
+            <span data-k-count class="text-sm text-k-text-3"><strong class="text-k-text">{{ $total }}</strong> {{ $total === 1 ? 'pedido' : 'pedidos' }}</span>
 
             <flux:dropdown position="bottom" align="end" offset="8" data-k-sort>
                 <flux:button type="button" aria-label="Ordenar por: {{ \App\Livewire\Orders\Index::SORTS[$sort] }}" class="k-sort-btn">
@@ -166,6 +166,7 @@
                                     type="button"
                                     wire:click="setSheetPeriod('{{ $key }}')"
                                     wire:key="period-{{ $key }}"
+                                    data-k-period
                                     aria-pressed="{{ $sheetPeriod === $key ? 'true' : 'false' }}"
                                     @class([
                                         'flex h-12 flex-none items-center rounded-full border px-[18px] text-sm font-semibold',

@@ -26,6 +26,16 @@ To reset the demo data at any time: `php artisan kronos:demo`.
 
 Hosted on Laravel Cloud: see [`DEPLOY.md`](DEPLOY.md). Photos go to the disk named by `KRONOS_PHOTOS_DISK` (`public` locally, a bucket in production).
 
+## Shareable preview (GitHub Pages)
+
+A static, clickable copy of the app is published at https://cmorelourenco.github.io/kronos-obra/ (repo `cmorelourenco/kronos-obra`). Sign-in, filters, sort and adding/removing materials are faked in the browser; nothing is saved.
+
+To update it after changing the app (local server running with demo data, Edge or Chrome installed):
+
+```bash
+node scripts/static-site/export.mjs ../kronos-obra-site   # then commit and push that folder to cmorelourenco/kronos-obra
+```
+
 ## Screens
 
 | Route | Screen |
