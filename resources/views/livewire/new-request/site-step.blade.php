@@ -13,7 +13,7 @@
             <flux:label for="site">Obra</flux:label>
             <flux:select id="site" wire:model.live="siteId">
                 @foreach ($this->sites as $site)
-                    <flux:select.option value="{{ $site->id }}" wire:key="site-{{ $site->id }}">{{ $site->name }}</flux:select.option>
+                    <flux:select.option value="{{ $site->id }}" wire:key="site-{{ $site->id }}" data-address="{{ $site->address }}">{{ $site->name }}</flux:select.option>
                 @endforeach
             </flux:select>
             <flux:error name="siteId" />

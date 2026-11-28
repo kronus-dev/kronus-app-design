@@ -167,7 +167,8 @@ function rewrite(source, url) {
         [/wire:click="send"/g, 'x-on:click="kStatic.send()"'],
         [/wire:click="(advanceStatus|removePhoto)"/g, 'x-on:click="kStatic.unavailable()"'],
         [/wire:submit="save"/g, `x-on:submit.prevent="kStatic.saveItem($el, ${editing})"`],
-        [/wire:submit="next"/g, `x-on:submit.prevent="location.href = 'materiais.html'"`],
+        [/wire:submit="next"/g, 'x-on:submit.prevent="kStatic.saveSite($el)"'],
+        [/wire:model\.live="siteId"/g, 'x-on:change="kStatic.pickSite($el)"'],
         [/wire:model\.live\.debounce\.300ms="search"/g, 'x-on:input="kStatic.search($el.value)"'],
         [/wire:model="photo"/g, `x-on:change="kStatic.photo(); $el.value = ''"`],
         [/this\.\$wire\.signIn\(\)/g, `kStatic.signIn(document.getElementById('phone').value)`],
@@ -212,7 +213,11 @@ function rewrite(source, url) {
     return s.replace('<head>', '<head>\n        <meta name="robots" content="noindex" />\n        <script src="assets/static.js"></script>');
 }
 
-fs.rmSync(outDir, { recursive: true, force: true });
+// Empty the folder but keep .git, so it can stay a clone of the Pages repo.
+fs.mkdirSync(outDir, { recursive: true });
+for (const entry of fs.readdirSync(outDir)) {
+    if (entry !== '.git') fs.rmSync(path.join(outDir, entry), { recursive: true, force: true });
+}
 fs.mkdirSync(path.join(outDir, 'assets'), { recursive: true });
 
 const pages = [];

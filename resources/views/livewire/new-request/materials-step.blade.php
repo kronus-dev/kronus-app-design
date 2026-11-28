@@ -7,8 +7,8 @@
         <a href="{{ route('requests.create') }}" wire:navigate class="flex items-center gap-3.5 rounded-[14px] border border-k-border bg-k-surface-sunk px-[18px] py-4 hover:border-k-border-input">
             <x-k.icon name="pin" class="flex-none text-k-text-3" :stroke="1.8" />
             <span class="min-w-0 flex-1">
-                <span class="block truncate text-[15px] font-semibold">{{ $draft->site_name }}</span>
-                <span class="mt-0.5 block truncate text-[13px] text-k-text-3">{{ $draft->delivery_address }}</span>
+                <span data-k-site-name class="block truncate text-[15px] font-semibold">{{ $draft->site_name }}</span>
+                <span data-k-site-address class="mt-0.5 block truncate text-[13px] text-k-text-3">{{ $draft->delivery_address }}</span>
             </span>
             <span class="text-sm font-medium text-k-mint">Alterar</span>
         </a>

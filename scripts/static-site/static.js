@@ -29,6 +29,9 @@ window.kStatic = (() => {
         if (document.querySelector('[data-k-count]')) restoreFilters();
     });
 
+    // After "load", so the browser's own form restore can't blank the prefilled fields again.
+    window.addEventListener('load', () => restoreSite());
+
     /* Sign-in ------------------------------------------------------------ */
 
     function signIn(phone) {
@@ -46,6 +49,45 @@ window.kStatic = (() => {
     function signOut() {
         sessionStorage.clear();
         location.href = 'index.html';
+    }
+
+    /* Novo pedido: site ------------------------------------------------- */
+
+    // Choosing a site prefills its address (still editable), like the app does.
+    function pickSite(select) {
+        const address = document.getElementById('address');
+        if (address) address.value = select.selectedOptions[0]?.dataset.address ?? '';
+    }
+
+    function saveSite(form) {
+        const site = form.querySelector('#site');
+        const address = form.querySelector('#address')?.value.trim() ?? '';
+        if (!address) {
+            toast('Indique a morada da obra.');
+            form.querySelector('#address')?.focus();
+            return;
+        }
+        store.set('site', { id: site.value, name: site.selectedOptions[0]?.text.trim() ?? '', address });
+        location.href = 'materiais.html';
+    }
+
+    function restoreSite() {
+        const site = store.get('site', null);
+        const select = document.getElementById('site');
+        const address = document.getElementById('address');
+        if (!site) {
+            // The exported HTML has no field values (Livewire fills them), so prefill from the shown site.
+            if (select && address && !address.value) pickSite(select);
+            return;
+        }
+        if (select && address) {
+            select.value = site.id;
+            address.value = site.address;
+        }
+        const name = document.querySelector('[data-k-site-name]');
+        const line = document.querySelector('[data-k-site-address]');
+        if (name) name.textContent = site.name;
+        if (line) line.textContent = site.address;
     }
 
     /* Pedidos: search, Filtros, Ordenar ----------------------------------- */
@@ -212,11 +254,12 @@ window.kStatic = (() => {
     function send() {
         store.forget('added');
         store.forget('removed');
+        store.forget('site');
         go('pedidos.html', 'Pedido enviado');
     }
 
     return {
-        toast, go, signIn, signOut, search, applyFilters, clearFilters, setPeriod, restoreFilters,
+        toast, go, signIn, pickSite, saveSite, signOut, search, applyFilters, clearFilters, setPeriod, restoreFilters,
         confirmRemove, remove, saveItem, send,
         unavailable: () => toast('Indisponível nesta pré-visualização'),
         photo: () => toast('As fotos não são guardadas nesta pré-visualização'),
