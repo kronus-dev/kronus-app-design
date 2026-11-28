@@ -48,15 +48,6 @@ class Format
         return self::shortDate($date).', '.$date->format('H:i');
     }
 
-    /** "Bom dia" / "Boa tarde" / "Boa noite" for the given time. */
-    public static function greeting(CarbonInterface $time): string
-    {
-        return match (true) {
-            $time->hour >= 6 && $time->hour < 12 => 'Bom dia',
-            $time->hour >= 12 && $time->hour < 20 => 'Boa tarde',
-            default => 'Boa noite',
-        };
-    }
 
     /** "1 material", "3 materiais" */
     public static function materials(int $count): string

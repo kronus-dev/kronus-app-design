@@ -18,3 +18,4 @@ Tick each box as it's done. One commit per task.
 - [x] 13. Order detail (materials, photos, notes, status log timeline).
 - [x] 14. Dev-only action to advance an order's status (for testing the log).
 - [x] 15. Pest tests for all of the above; check every screen at 390 px and on desktop (no page side scroll).
+- [x] 16. Splash / simulated sign-in by mobile number with the spinner → "Olá" → fade into the app animation; "Terminar sessão" on Perfil.

@@ -17,6 +17,7 @@
             {{ $slot }}
 
             <x-toast />
+            <x-k.intro />
         </div>
 
         @fluxScripts

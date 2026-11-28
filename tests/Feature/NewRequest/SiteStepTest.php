@@ -84,7 +84,7 @@ it('saves a draft with an edited address and goes to step 2', function () {
         ->and($draft->site_id)->toBe($site->id)
         ->and($draft->site_name)->toBe('Hotel Avenida')
         ->and($draft->delivery_address)->toBe('Armazém, Rua Nova 1')
-        ->and($draft->requested_by_name)->toBe('Aníbal');
+        ->and($draft->requested_by_name)->toBe('Aníbal Lourenço');
 });
 
 it('keeps the draft when coming back to step 1', function () {

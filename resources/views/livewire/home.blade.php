@@ -9,7 +9,7 @@
 
     <section class="px-6 pt-8 pb-2">
         <p class="text-[13px] text-k-text-3">{{ $dateLine }} · {{ $currentUser->role }}</p>
-        <h1 class="mt-1.5 text-[28px] font-bold tracking-[-0.02em]">{{ $greeting }}, {{ $currentUser->firstName() }}</h1>
+        <h1 class="mt-1.5 text-[28px] font-bold tracking-[-0.02em]">Olá, {{ $currentUser->firstName() }}</h1>
     </section>
 
     <nav aria-label="Ações" class="flex flex-col gap-[18px] px-6 py-5">

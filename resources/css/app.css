@@ -396,3 +396,48 @@ body::-webkit-scrollbar {
 .k-app:has([data-k-sort] > button[aria-expanded=true]) .k-bar-top {
     z-index: 46;
 }
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Sign-in splash and the "Olá" greeting. */
+.k-splash-glow {
+    background: radial-gradient(120% 55% at 50% 0%, rgba(205, 235, 217, 0.1), rgba(205, 235, 217, 0) 70%);
+}
+@keyframes k-rise {
+    from { opacity: 0; transform: translateY(14px); }
+}
+.k-rise {
+    animation: k-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes k-fade-in {
+    from { opacity: 0; }
+}
+.k-fade-in {
+    animation: k-fade-in 0.4s ease 0.15s both;
+}
+@keyframes k-hello-in {
+    from { opacity: 0; transform: scale(0.9) translateY(8px); filter: blur(8px); }
+}
+.k-hello-in {
+    animation: k-hello-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* On the next screen: the greeting grows a little and fades, the cover fades away. */
+@keyframes k-intro-out {
+    to { opacity: 0; visibility: hidden; }
+}
+@keyframes k-intro-text-out {
+    to { opacity: 0; transform: scale(1.08); filter: blur(6px); }
+}
+.k-intro {
+    animation: k-intro-out 0.7s ease 0.45s both;
+}
+.k-intro .k-hello {
+    animation: k-intro-text-out 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.35s both;
+}
+@media (prefers-reduced-motion: reduce) {
+    .k-rise, .k-hello-in, .k-intro .k-hello {
+        animation-name: k-fade-in;
+    }
+}

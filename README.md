@@ -18,7 +18,7 @@ npm run build                   # or: npm run dev
 php artisan serve               # http://localhost:8000
 ```
 
-There is no login yet: the app acts as the foreman set in `config/kronos.php` (`KRONOS_USER_NAME`, default "Aníbal").
+Sign-in is simulated: the splash at `/entrar` accepts any mobile number. The app then acts as the foreman set in `config/kronos.php` (`KRONOS_USER_NAME`, default "Aníbal Lourenço"). Sign out from Perfil.
 
 ## Screens
 

@@ -17,7 +17,7 @@ class MaterialRequestFactory extends Factory
         return [
             'reference' => null,
             'requested_by_user_id' => null,
-            'requested_by_name' => 'Aníbal',
+            'requested_by_name' => 'Aníbal Lourenço',
             'site_id' => Site::factory(),
             'site_name' => fn (array $attributes) => Site::find($attributes['site_id'])?->name ?? '',
             'delivery_address' => fn (array $attributes) => Site::find($attributes['site_id'])?->address ?? '',

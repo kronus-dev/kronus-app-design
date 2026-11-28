@@ -14,7 +14,7 @@ Mobile-first web app for **Kronos** (construction company) foremen ("encarregado
 1. **UI copy in European Portuguese (pt-PT).** Code identifiers, DB columns and comments in English.
 2. **Mobile first.** Designed at 390 × 844. Must also work on desktop browsers with no horizontal page scroll.
 3. **Big touch targets — users wear work gloves.** Inputs, selects and buttons ≥ 56 px tall; primary buttons 64 px; icon buttons ≥ 48 × 48; generous padding (24 px screen edges).
-4. **No login yet.** Simulate the current user as **"Aníbal"** (role: Encarregado) via a single `CurrentUser` service/config value so it can be swapped for auth later. Never hard-code "Aníbal" in views.
+4. **No real login yet.** The splash takes any mobile number (`SignInSession` keeps only a session flag). The current user is **"Aníbal Lourenço"** (role: Encarregado) from a single `CurrentUser` service/config value so it can be swapped for auth later. Never hard-code the name in views.
 5. **Dark theme** ("Kronos Escuro") with pastel accents. Status colours use only greys, yellow, orange and greens (see `docs/design-tokens.md`).
 6. **No visible scrollbars.** Horizontal chip rows scroll but hide the bar. Pinned top bars and bottom action areas; content scrolls underneath.
 7. **No side scroll on the page itself.**

@@ -14,7 +14,7 @@ return [
 
     'current_user' => [
         'id' => env('KRONOS_USER_ID'),
-        'name' => env('KRONOS_USER_NAME', 'Aníbal'),
+        'name' => env('KRONOS_USER_NAME', 'Aníbal Lourenço'),
         'role' => env('KRONOS_USER_ROLE', 'Encarregado'),
     ],
 

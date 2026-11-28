@@ -14,11 +14,8 @@ class Home extends Component
 {
     public function render()
     {
-        $now = now();
-
         return view('livewire.home', [
-            'dateLine' => Format::longDate($now),
-            'greeting' => Format::greeting($now),
+            'dateLine' => Format::longDate(now()),
             'latestRequests' => MaterialRequest::submitted()
                 ->with('items')
                 ->latest('requested_at')

@@ -26,9 +26,14 @@ class CurrentUser
         );
     }
 
-    public function initial(): string
+    /** "Aníbal Lourenço" → "AL", "Marta" → "M" (first and last name). */
+    public function initials(): string
     {
-        return Str::upper(Str::substr($this->name, 0, 1));
+        $names = preg_split('/\s+/u', trim($this->name), -1, PREG_SPLIT_NO_EMPTY) ?: [''];
+        $first = Str::substr($names[0], 0, 1);
+        $last = count($names) > 1 ? Str::substr(end($names), 0, 1) : '';
+
+        return Str::upper($first.$last);
     }
 
     public function firstName(): string

@@ -1,26 +1,39 @@
 <?php
 
+use App\Http\Middleware\EnsureSignedIn;
 use App\Livewire\Home;
 use App\Livewire\NewRequest;
 use App\Livewire\Orders;
+use App\Livewire\SignIn;
+use App\Support\SignInSession;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
 /*
-| Kronos Obra (no login yet: the user is simulated by App\Support\CurrentUser).
+| Kronos Obra. Sign-in is simulated (any mobile number, see App\Support\SignInSession);
+| the user is App\Support\CurrentUser.
 */
 
-Route::get('/', Home::class)->name('home');
+Route::get('entrar', SignIn::class)->name('signin');
+Route::post('sair', function (SignInSession $signIn) {
+    $signIn->signOut();
 
-Route::get('pedidos', Orders\Index::class)->name('orders.index');
-Route::get('pedidos/novo', NewRequest\SiteStep::class)->name('requests.create');
-Route::get('pedidos/novo/materiais', NewRequest\MaterialsStep::class)->name('requests.materials');
-Route::get('pedidos/novo/materiais/adicionar', NewRequest\ItemForm::class)->name('requests.items.create');
-Route::get('pedidos/novo/materiais/{item}/editar', NewRequest\ItemForm::class)->name('requests.items.edit');
-Route::get('pedidos/{materialRequest}', Orders\Show::class)->whereNumber('materialRequest')->name('orders.show');
+    return redirect()->route('signin');
+})->name('signout');
 
-Route::view('assiduidade', 'attendance')->name('attendance');
-Route::view('perfil', 'profile')->name('profile');
+Route::middleware(EnsureSignedIn::class)->group(function () {
+    Route::get('/', Home::class)->name('home');
+
+    Route::get('pedidos', Orders\Index::class)->name('orders.index');
+    Route::get('pedidos/novo', NewRequest\SiteStep::class)->name('requests.create');
+    Route::get('pedidos/novo/materiais', NewRequest\MaterialsStep::class)->name('requests.materials');
+    Route::get('pedidos/novo/materiais/adicionar', NewRequest\ItemForm::class)->name('requests.items.create');
+    Route::get('pedidos/novo/materiais/{item}/editar', NewRequest\ItemForm::class)->name('requests.items.edit');
+    Route::get('pedidos/{materialRequest}', Orders\Show::class)->whereNumber('materialRequest')->name('orders.show');
+
+    Route::view('assiduidade', 'attendance')->name('attendance');
+    Route::view('perfil', 'profile')->name('profile');
+});
 
 /*
 | Starter kit account screens: kept in the codebase, not linked from the app.

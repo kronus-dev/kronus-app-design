@@ -12,19 +12,9 @@ it('greets the simulated foreman with the pt-PT date', function () {
     $this->get('/')
         ->assertOk()
         ->assertSee('Sexta, 27 de novembro · Encarregado')
-        ->assertSee('Bom dia, Aníbal')
+        ->assertSee('Olá, Aníbal')
         ->assertSee('Kronos');
 });
-
-it('uses the time of day for the greeting', function (string $time, string $greeting) {
-    Carbon::setTestNow("2026-11-27 {$time}");
-
-    Livewire::test(Home::class)->assertSee("{$greeting}, Aníbal");
-})->with([
-    ['08:00', 'Bom dia'],
-    ['15:30', 'Boa tarde'],
-    ['22:10', 'Boa noite'],
-]);
 
 it('shows the two big actions and links them', function () {
     Livewire::test(Home::class)
@@ -65,7 +55,7 @@ it('marks Início as the active tab in the bottom bar', function () {
         ->assertSee('aria-current="page"', false)
         ->assertSee('aria-label="Pedidos"', false)
         ->assertSee('aria-label="Assiduidade"', false)
-        ->assertSee('aria-label="Perfil de Aníbal"', false);
+        ->assertSee('aria-label="Perfil de Aníbal Lourenço"', false);
 });
 
 it('shows the Assiduidade placeholder with its tab active', function () {
