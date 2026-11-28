@@ -12,8 +12,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const STATIC_VERSION = createHash('sha1').update(fs.readFileSync(path.join(here, 'static.js'))).digest('hex').slice(0, 8);
 const outDir = path.resolve(process.argv[2] ?? 'static-site');
 const BASE = (process.argv[3] ?? 'http://localhost:8000').replace(/\/$/, '');
 const BROWSERS = [
@@ -210,7 +212,8 @@ function rewrite(source, url) {
     // the body is the scope.
     s = s.replace(/<body(\s|>)/, '<body x-data$1');
 
-    return s.replace('<head>', '<head>\n        <meta name="robots" content="noindex" />\n        <script src="assets/static.js"></script>');
+    // ?v= changes with the file, so browsers don't keep an old copy (Pages caches for 10 min).
+    return s.replace('<head>', `<head>\n        <meta name="robots" content="noindex" />\n        <script src="assets/static.js?v=${STATIC_VERSION}"></script>`);
 }
 
 // Empty the folder but keep .git, so it can stay a clone of the Pages repo.
