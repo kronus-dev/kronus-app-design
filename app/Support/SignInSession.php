@@ -13,7 +13,7 @@ class SignInSession
 
     public const PHONE = 'kronos.phone';
 
-    /** Flashed on sign-in so the next screen plays the "Olá" greeting fade-out. */
+    /** Set on sign-in so the next screen plays the "Olá" greeting fade-out. */
     public const INTRO = 'kronos.intro';
 
     public function check(): bool
@@ -29,8 +29,13 @@ class SignInSession
     public function signIn(string $phone): void
     {
         session()->regenerate();
-        session()->put([self::SIGNED_IN => true, self::PHONE => $phone]);
-        session()->flash(self::INTRO, true);
+        session()->put([self::SIGNED_IN => true, self::PHONE => $phone, self::INTRO => true]);
+    }
+
+    /** True once, on the first screen after signing in (then cleared). */
+    public function takeIntro(): bool
+    {
+        return (bool) session()->pull(self::INTRO, false);
     }
 
     public function signOut(): void

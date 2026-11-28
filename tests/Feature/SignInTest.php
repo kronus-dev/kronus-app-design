@@ -29,7 +29,8 @@ it('lets any mobile number in and goes to the home screen', function (string $ty
         ->assertReturned(['url' => route('home')]);
 
     expect(session(SignInSession::SIGNED_IN))->toBeTrue()
-        ->and(session(SignInSession::PHONE))->toBe($stored);
+        ->and(session(SignInSession::PHONE))->toBe($stored)
+        ->and(session(SignInSession::INTRO))->toBeTrue();
 })->with([
     ['912345678', '912345678'],
     ['912 345 678', '912345678'],
@@ -59,10 +60,7 @@ it('continues to the screen that was asked for', function () {
 });
 
 it('greets the user on the next screen, once', function () {
-    // As if flashed by the sign-in request that just ended.
-    session([SignInSession::SIGNED_IN => true]);
-    session()->flash(SignInSession::INTRO, true);
-    session()->ageFlashData();
+    session([SignInSession::SIGNED_IN => true, SignInSession::INTRO => true]);
 
     $this->get(route('home'))->assertSee('k-intro', false);
 

@@ -28,7 +28,7 @@
             }
 
             this.phase = 'hello';
-            await this.wait(1500);
+            await this.wait(1800);
             Livewire.navigate(result.url);
         },
     }"
@@ -84,12 +84,20 @@
         </div>
     </form>
 
-    <div x-show="phase === 'loading'" x-cloak role="status" class="absolute inset-0 flex flex-col items-center justify-center gap-6">
+    <div
+        x-show="phase === 'loading'"
+        x-cloak
+        x-transition:leave="transition duration-300 ease-out"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        role="status"
+        class="absolute inset-0 flex flex-col items-center justify-center gap-6"
+    >
         <span aria-hidden="true" class="k-fade-in size-14 animate-spin rounded-full border-4 border-k-track border-t-k-mint"></span>
         <span class="k-fade-in text-[15px] text-k-text-3">A entrar…</span>
     </div>
 
     <div x-show="phase === 'hello'" x-cloak role="status" class="absolute inset-0 flex items-center justify-center px-6">
-        <x-k.hello class="k-hello-in" />
+        <x-k.hello class="k-hello-in" style="animation-delay: 200ms" />
     </div>
 </div>
