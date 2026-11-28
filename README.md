@@ -20,10 +20,17 @@ php artisan serve               # http://localhost:8000
 
 Sign-in is simulated: the splash at `/entrar` accepts any mobile number. The app then acts as the foreman set in `config/kronos.php` (`KRONOS_USER_NAME`, default "Aníbal Lourenço"). Sign out from Perfil.
 
+To reset the demo data at any time: `php artisan kronos:demo`.
+
+## Deploy
+
+Hosted on Laravel Cloud: see [`DEPLOY.md`](DEPLOY.md). Photos go to the disk named by `KRONOS_PHOTOS_DISK` (`public` locally, a bucket in production).
+
 ## Screens
 
 | Route | Screen |
 |---|---|
+| `/entrar` | Splash / sign-in (any mobile number) |
 | `/` | Início |
 | `/pedidos` | Pedidos (search, Filtros sheet, Ordenar menu; state in the query string) |
 | `/pedidos/novo` | Novo pedido, passo 1 · Obra |

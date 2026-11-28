@@ -127,10 +127,11 @@ class Index extends Component
             ->when(trim($this->search) !== '', function (Builder $query) {
                 $term = '%'.trim($this->search).'%';
 
+                // whereLike is case-insensitive on SQLite, MySQL and Postgres alike.
                 $query->where(fn (Builder $query) => $query
-                    ->where('reference', 'like', $term)
-                    ->orWhere('site_name', 'like', $term)
-                    ->orWhereHas('items', fn (Builder $items) => $items->where('description', 'like', $term)));
+                    ->whereLike('reference', $term)
+                    ->orWhereLike('site_name', $term)
+                    ->orWhereHas('items', fn (Builder $items) => $items->whereLike('description', $term)));
             })
             ->when($statuses !== [], fn (Builder $query) => $query->whereIn('status', $statuses))
             ->when($period !== 'tudo', fn (Builder $query) => $query->where('requested_at', '>=', match ($period) {

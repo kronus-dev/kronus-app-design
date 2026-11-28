@@ -24,4 +24,11 @@ return [
 
     'dev_tools' => (bool) env('KRONOS_DEV_TOOLS', env('APP_ENV') === 'local'),
 
+    /*
+    | Filesystem disk for material photos. "public" locally; on Laravel Cloud,
+    | the name of the attached (public) bucket's disk, e.g. "photos".
+    */
+
+    'photos_disk' => env('KRONOS_PHOTOS_DISK', 'public'),
+
 ];

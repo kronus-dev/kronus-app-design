@@ -177,7 +177,7 @@ class ItemForm extends Component
         }
 
         if ($this->existingPhotoPath && ! $this->removeExistingPhoto) {
-            return \Illuminate\Support\Facades\Storage::disk('public')->url($this->existingPhotoPath);
+            return PhotoStorage::url($this->existingPhotoPath);
         }
 
         return null;

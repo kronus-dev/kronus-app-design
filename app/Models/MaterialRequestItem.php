@@ -4,10 +4,10 @@ namespace App\Models;
 
 use App\Enums\MaterialUnit;
 use App\Support\Format;
+use App\Support\PhotoStorage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 
 class MaterialRequestItem extends Model
 {
@@ -36,6 +36,6 @@ class MaterialRequestItem extends Model
 
     public function photoUrl(): ?string
     {
-        return $this->photo_path ? Storage::disk('public')->url($this->photo_path) : null;
+        return $this->photo_path ? PhotoStorage::url($this->photo_path) : null;
     }
 }

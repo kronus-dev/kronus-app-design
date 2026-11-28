@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\MaterialRequestStatus;
+use App\Support\PhotoStorage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,6 @@ use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use LogicException;
 
 /**
@@ -71,7 +71,7 @@ class MaterialRequest extends Model
 
     protected function pruning(): void
     {
-        Storage::disk('public')->deleteDirectory($this->photoDirectory());
+        PhotoStorage::disk()->deleteDirectory($this->photoDirectory());
     }
 
     public function isDraft(): bool

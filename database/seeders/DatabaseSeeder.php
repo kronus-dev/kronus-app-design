@@ -15,9 +15,13 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(DemoSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Starter-kit account for its (non-production) screens. Factories need
+        // Faker, a dev dependency that production installs leave out.
+        if (! app()->isProduction()) {
+            User::factory()->create([
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]);
+        }
     }
 }
