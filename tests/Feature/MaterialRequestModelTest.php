@@ -39,7 +39,7 @@ it('generates the next reference for the year', function () {
 it('sends a draft and writes the first status log', function () {
     $request = MaterialRequest::factory()->draft()->create();
 
-    $request->send('Ronnie');
+    $request->send('Aníbal');
 
     $request->refresh();
     expect($request->status)->toBe(MaterialRequestStatus::Requested)
@@ -48,12 +48,12 @@ it('sends a draft and writes the first status log', function () {
         ->and($request->statusLogs)->toHaveCount(1)
         ->and($request->statusLogs->first()->from_status)->toBeNull()
         ->and($request->statusLogs->first()->to_status)->toBe(MaterialRequestStatus::Requested)
-        ->and($request->statusLogs->first()->changed_by_name)->toBe('Ronnie');
+        ->and($request->statusLogs->first()->changed_by_name)->toBe('Aníbal');
 });
 
 it('advances the status and logs every change', function () {
     $request = MaterialRequest::factory()->draft()->create();
-    $request->send('Ronnie');
+    $request->send('Aníbal');
 
     $request->advanceStatus('Escritório', 'Fornecedor confirmado');
     $request->advanceStatus('Escritório');

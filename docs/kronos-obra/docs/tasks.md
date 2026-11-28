@@ -5,7 +5,7 @@ Tick each box as it's done. One commit per task.
 - [x] 0. Check prerequisites: PHP ≥ 8.2, Composer, Node ≥ 20, npm, git. Tell me what's missing and how to install it on Windows before continuing.
 - [x] 1. Create the Laravel app with the official Livewire starter kit (Livewire + Flux + Tailwind) **in the current folder**, keeping `docs/kronos-obra/` intact (create it in a temp folder and move it in if the installer needs an empty directory). SQLite, `git init`, first commit. Remove/hide the starter kit's auth screens from the navigation (no login for now), but keep them in the codebase.
 - [x] 2. Theme: add the Kronos Escuro tokens to Tailwind/Flux (`docs/design-tokens.md`), Inter font, no-scrollbar utility, mobile layout component (`x-layouts.mobile`) with pinned header/footer slots and safe-area padding.
-- [x] 3. `CurrentUser` service returning the simulated foreman "Ronnie" (config-driven); share to views.
+- [x] 3. `CurrentUser` service returning the simulated foreman "Aníbal" (config-driven); share to views.
 - [x] 4. Migrations, models, enums (`MaterialRequestStatus`, `MaterialUnit`), factories and demo seeders (`docs/data-model.md`).
 - [x] 5. Bottom bar component (icons-only, active expands) + avatar/profile placeholder + Assiduidade placeholder.
 - [x] 6. Início screen.

@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Blade;
 it('simulates the foreman from config', function () {
     $user = app(CurrentUser::class);
 
-    expect($user->name)->toBe('Ronnie')
+    expect($user->name)->toBe('Aníbal')
         ->and($user->role)->toBe('Encarregado')
-        ->and($user->initial())->toBe('R')
+        ->and($user->initial())->toBe('A')
         ->and($user->id)->toBeNull();
 });
 
@@ -26,5 +26,5 @@ it('can be swapped through config', function () {
 
 it('is shared with every view', function () {
     expect(Blade::render('{{ $currentUser->name }} · {{ $currentUser->role }}'))
-        ->toBe('Ronnie · Encarregado');
+        ->toBe('Aníbal · Encarregado');
 });

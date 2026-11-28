@@ -16,7 +16,7 @@ it('shows step 1 with the requester and active sites only', function () {
         ->assertSee('Novo pedido de material')
         ->assertSee('Passo 1 de 2 · Obra')
         ->assertSee('Pedido por')
-        ->assertSee('Ronnie')
+        ->assertSee('Aníbal')
         ->assertSee('Moradia Restelo')
         ->assertSee('Hotel Avenida')
         ->assertDontSee('Obra Fechada')
@@ -84,7 +84,7 @@ it('saves a draft with an edited address and goes to step 2', function () {
         ->and($draft->site_id)->toBe($site->id)
         ->and($draft->site_name)->toBe('Hotel Avenida')
         ->and($draft->delivery_address)->toBe('Armazém, Rua Nova 1')
-        ->and($draft->requested_by_name)->toBe('Ronnie');
+        ->and($draft->requested_by_name)->toBe('Aníbal');
 });
 
 it('keeps the draft when coming back to step 1', function () {

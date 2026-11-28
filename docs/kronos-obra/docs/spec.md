@@ -1,6 +1,6 @@
 # Especificação funcional
 
-User: foreman ("encarregado"), simulated as **Ronnie**. All copy below is final pt-PT unless marked as an example.
+User: foreman ("encarregado"), simulated as **Aníbal**. All copy below is final pt-PT unless marked as an example.
 
 ## Navigation
 
@@ -15,7 +15,7 @@ User: foreman ("encarregado"), simulated as **Ronnie**. All copy below is final 
 ## 1. Início (`/`)
 
 - Header: Kronos mark ("K" tile) + "Kronos" left, avatar right.
-- Greeting: "Sexta, 27 de novembro · Encarregado" (date localised), "Bom dia, Ronnie" (Bom dia / Boa tarde / Boa noite by time).
+- Greeting: "Sexta, 27 de novembro · Encarregado" (date localised), "Bom dia, Aníbal" (Bom dia / Boa tarde / Boa noite by time).
 - Two large CTA cards (dark cards, pastel icon tiles):
   - **Encomendar material** — "Requisitar material para a obra" → Novo pedido passo 1. Icon tile mint.
   - **Assiduidade** — "Registar presenças da equipa" → Assiduidade (placeholder "Em breve"). Icon tile sand.
@@ -24,7 +24,7 @@ User: foreman ("encarregado"), simulated as **Ronnie**. All copy below is final 
 ## 2. Novo pedido — passo 1 · Obra
 
 - Pinned top: back, "Novo pedido de material", step bar "Passo 1 de 2 · Obra" / "Seguinte: Materiais" (2 segments).
-- "Pedido por **Ronnie**" — information only (avatar + text), not a field.
+- "Pedido por **Aníbal**" — information only (avatar + text), not a field.
 - **Obra** — select of active sites (`sites` table). Custom chevron 18 px from right edge.
 - **Morada da obra** — prefilled from the site, editable (delivery may be elsewhere). Helper: "Preenchida a partir da obra. Pode corrigir se a entrega for noutro local."
 - Pinned bottom: **Seguinte: materiais** (white, 64 px, no icon). Validates Obra + Morada.

@@ -19,7 +19,7 @@ New project, so every table is created here. Use bigint ids.
 | id | pk | |
 | reference | string, unique | `REQ-YYYY-NNNN`, generated on create |
 | requested_by_user_id | fk users, nullable | null while auth is simulated |
-| requested_by_name | string | snapshot, "Ronnie" for now |
+| requested_by_name | string | snapshot, "Aníbal" for now |
 | site_id | fk sites, nullable | the construction site |
 | site_name | string | snapshot of the site name |
 | delivery_address | string | prefilled from site, editable |

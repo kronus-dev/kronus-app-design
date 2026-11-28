@@ -55,7 +55,7 @@ it('says "Material removido" after removing a material', function () {
 
 it('says which status an order moved to (dev tools)', function () {
     config()->set('kronos.dev_tools', true);
-    $this->draft->send('Ronnie');
+    $this->draft->send('Aníbal');
 
     Livewire::test(Show::class, ['materialRequest' => $this->draft->refresh()])
         ->call('advanceStatus')

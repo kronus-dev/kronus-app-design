@@ -8,7 +8,7 @@ use Livewire\Livewire;
 function requestedOrder(): MaterialRequest
 {
     $order = MaterialRequest::factory()->draft()->create();
-    $order->send('Ronnie');
+    $order->send('Aníbal');
 
     return $order->refresh();
 }

@@ -28,7 +28,7 @@ function sentOrder(): MaterialRequest
     ]);
 
     Carbon::setTestNow('2026-11-27 08:15');
-    $order->send('Ronnie');
+    $order->send('Aníbal');
     Carbon::setTestNow('2026-11-27 11:40');
     $order->advanceStatus('Escritório', 'Fornecedor confirmado');
     Carbon::setTestNow('2026-11-27 12:00');
@@ -48,14 +48,14 @@ it('shows the order with materials, photos, notes and status history', function 
         ->assertSee('Moradia Restelo')
         ->assertSee('Rua dos Jerónimos 12, Lisboa')
         ->assertSee('Pedido por')
-        ->assertSee('Ronnie')
+        ->assertSee('Aníbal')
         ->assertSee('2 materiais')
         ->assertSeeInOrder(['Cimento Portland', '1'.\App\Support\Format::THOUSANDS.'200 kg', 'Sacos de 25 kg', 'Areia lavada', '3 m³'])
         ->assertSee('/storage/material-requests/1/foto.jpg', false)
         ->assertSee('Entregar até às 10h.')
         ->assertSee('Histórico')
         // Newest first.
-        ->assertSeeInOrder(['Em processamento', '27 nov, 11:40 · Escritório', 'Fornecedor confirmado', 'Pedido', '27 nov, 08:15 · Ronnie']);
+        ->assertSeeInOrder(['Em processamento', '27 nov, 11:40 · Escritório', 'Fornecedor confirmado', 'Pedido', '27 nov, 08:15 · Aníbal']);
 });
 
 it('is reachable from the order card', function () {

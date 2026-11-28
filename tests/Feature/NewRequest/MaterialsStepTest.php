@@ -117,7 +117,7 @@ it('sends the order, logs the status and returns to Pedidos with a toast', funct
         ->and($order->reference)->toMatch('/^REQ-\d{4}-\d{4}$/')
         ->and($order->requested_at)->not->toBeNull()
         ->and($order->notes)->toBe('Portão lateral')
-        ->and($order->requested_by_name)->toBe('Ronnie')
+        ->and($order->requested_by_name)->toBe('Aníbal')
         ->and($order->statusLogs)->toHaveCount(1)
         ->and($order->statusLogs->first()->to_status)->toBe(MaterialRequestStatus::Requested)
         ->and(session(RequestDraft::SESSION_KEY))->toBeNull()
